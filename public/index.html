@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <title>Undercover</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <button id="btn-home" class="btn-home hidden">← Accueil</button>
+      <h1>Undercover</h1>
+    </header>
+
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <!-- Configuration -->
+    <section id="screen-setup" class="screen">
+      <div id="setup-count-section">
+        <label class="field">
+          <span>Combien de joueurs ?</span>
+          <input id="player-count" type="number" min="3" max="16" value="5" />
+        </label>
+
+        <label class="checkbox-field">
+          <input id="toggle-mr-white" type="checkbox" checked />
+          <span>Inclure Mr White (ne connaît aucun mot)</span>
+        </label>
+
+        <button id="btn-count-next" class="btn btn-primary">Suivant</button>
+      </div>
+
+      <div id="setup-names-section" class="hidden">
+        <h2>Noms des joueurs</h2>
+        <div id="name-inputs" class="solo-name-inputs"></div>
+
+        <button id="btn-start-round" class="btn btn-primary">Distribuer les rôles</button>
+      </div>
+    </section>
+
+    <!-- Passer le téléphone avant révélation -->
+    <section id="screen-pass" class="screen hidden">
+      <p class="hint">Passe le téléphone à</p>
+      <p id="pass-name" class="big-name">...</p>
+      <button id="btn-pass-continue" class="btn btn-primary">C'est moi, voir mon rôle</button>
+    </section>
+
+    <!-- Révélation du rôle -->
+    <section id="screen-reveal" class="screen hidden">
+      <div class="role-card">
+        <p id="role-title" class="role-title">...</p>
+        <p id="role-word" class="role-word"></p>
+        <p id="role-desc" class="role-desc"></p>
+      </div>
+      <button id="btn-role-seen" class="btn btn-primary">J'ai vu, suivant</button>
+    </section>
+
+    <!-- Discussion / tour d'indices -->
+    <section id="screen-discussion" class="screen hidden">
+      <p id="discussion-round" class="hint">Tour 1</p>
+      <p class="hint">Chacun donne un indice à voix haute (un mot ou une courte phrase), sans dire son mot. Une fois le tour terminé, lancez le vote.</p>
+      <h2>Joueurs encore en jeu</h2>
+      <ul id="discussion-player-list" class="player-list"></ul>
+      <button id="btn-launch-vote" class="btn btn-primary">Lancer le vote</button>
+    </section>
+
+    <!-- Passer le téléphone avant de voter -->
+    <section id="screen-vote-pass" class="screen hidden">
+      <p class="hint">Passe le téléphone à</p>
+      <p id="vote-pass-name" class="big-name">...</p>
+      <button id="btn-vote-pass-continue" class="btn btn-primary">C'est moi, voter</button>
+    </section>
+
+    <!-- Choix du vote -->
+    <section id="screen-vote-choose" class="screen hidden">
+      <p class="hint">Qui penses-tu être Undercover (ou Mr White) ?</p>
+      <ul id="vote-list" class="player-list vote-list"></ul>
+    </section>
+
+    <!-- Résultat de l'élimination -->
+    <section id="screen-elimination" class="screen hidden">
+      <p class="hint" id="elimination-tie-hint">Égalité ! Personne n'est éliminé ce tour-ci.</p>
+      <p id="elimination-name" class="big-name hidden">...</p>
+      <p id="elimination-role" class="hint hidden"></p>
+
+      <div id="mr-white-guess-section" class="hidden">
+        <p class="hint">Mr White, tente de deviner le mot des civils pour gagner malgré tout !</p>
+        <label class="field">
+          <span>Ton mot deviné</span>
+          <input id="mr-white-guess-input" type="text" maxlength="30" />
+        </label>
+        <button id="btn-mr-white-guess" class="btn btn-primary">Valider la tentative</button>
+      </div>
+
+      <button id="btn-elimination-continue" class="btn btn-primary">Continuer</button>
+    </section>
+
+    <!-- Résultats finaux -->
+    <section id="screen-results" class="screen hidden">
+      <p id="result-title" class="result-title">...</p>
+      <p id="result-word" class="result-word"></p>
+
+      <ul id="result-roles" class="player-list"></ul>
+
+      <button id="btn-new-round" class="btn btn-primary">Nouvelle partie (mêmes joueurs)</button>
+      <button id="btn-new-game" class="btn">Changer les joueurs</button>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

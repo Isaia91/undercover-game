@@ -1,0 +1,14 @@
+{
+  "name": "undercover-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Jeu Undercover a jouer sur un seul telephone (pass-and-play)",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
